@@ -1,0 +1,24 @@
+{
+  "name": "wayve",
+  "version": "0.1.0",
+  "status": "public",
+  "layer": "routing",
+  "repository": "https://github.com/Sysruna/wayve",
+  "license": "Apache-2.0",
+  "summary": "ToS-safe, zero-secret LLM router adapter with safedok late binding and pluggable upstreams.",
+  "interfaces": [
+    "http",
+    "mcp"
+  ],
+  "healthPath": "/health",
+  "authModes": [
+    "bearer",
+    "ufq-id"
+  ],
+  "mcpTools": [
+    "wayve_status",
+    "wayve_list_models",
+    "wayve_select_model",
+    "wayve_check_tos"
+  ]
+}

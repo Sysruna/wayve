@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wayve"
+version = "0.1.0"
+description = "ToS-safe, zero-secret LLM router adapter for AI agent teams — official API/BYOK/local only, safedok late binding, ufq-id/vestmd guards, and pluggable upstream adapters (OmniRoute/FreeLLM/LiteLLM)."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+wayve = "wayve.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["wayve*"]

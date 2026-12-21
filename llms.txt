@@ -1,0 +1,6 @@
+# wayve
+
+> ToS-safe, zero-secret LLM router adapter for AI agent teams — official API/BYOK/local only, safedok late binding, ufq-id/vestmd guards, and pluggable upstream adapters (OmniRoute/FreeLLM/LiteLLM).
+
+- [README.md](https://github.com/Sysruna/wayve/blob/main/README.md)
+- [manifest/sysruna-service.json](https://github.com/Sysruna/wayve/blob/main/manifest/sysruna-service.json)
