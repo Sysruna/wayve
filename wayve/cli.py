@@ -22,10 +22,22 @@ def main() -> int:
     args = p.parse_args()
 
     binder = SafedokBinder(safedok_url=os.environ.get("SAFEDOK_URL"), bearer_token=os.environ.get("SAFEDOK_TOKEN"))
-    router = WayveRouter(
-        [UpstreamSpec(name="local-default", adapter="local", base_url=os.environ.get("WAYVE_LOCAL_URL", "http://127.0.0.1:11434/v1"), model=os.environ.get("WAYVE_LOCAL_MODEL", "llama3"), auth_mode="local_none", tier="local")],
-        binder=binder,
-    )
+    raw_up = os.environ.get("WAYVE_UPSTREAMS_JSON", "").strip()
+    if raw_up:
+        import json
+        specs = [UpstreamSpec(**item) for item in json.loads(raw_up)]
+    else:
+        specs = [
+            UpstreamSpec(
+                name="local-default",
+                adapter="local",
+                base_url=os.environ.get("WAYVE_LOCAL_URL", "http://127.0.0.1:11434/v1"),
+                model=os.environ.get("WAYVE_LOCAL_MODEL", "llama3"),
+                auth_mode="local_none",
+                tier="local",
+            )
+        ]
+    router = WayveRouter(specs, binder=binder)
     if args.cmd == "mcp":
         WayveMCPServer(router).serve_stdio()
         return 0
