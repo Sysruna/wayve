@@ -1,19 +1,32 @@
 {
   "name": "wayve",
-  "version": "0.1.0",
+  "service_urn": "urn:x-sysruna:adapter:sysruna/wayve@0.2.2",
+  "version": "0.2.2",
+  "contracts_version": "0.2.2",
+  "mcp_protocol_version": "2026-07-28",
   "status": "public",
   "layer": "routing",
   "repository": "https://github.com/Sysruna/wayve",
   "license": "Apache-2.0",
-  "summary": "ToS-safe, zero-secret LLM router adapter with safedok late binding and pluggable upstreams.",
+  "summary": "ToS-safe, zero-secret LLM policy, SAAR sticky cache-affinity & cost shim in front of Bifrost, vLLM Semantic Router, agentgateway, BYOK, and local runtimes.",
+  "supportedAdapters": [
+    "agentgateway",
+    "bifrost",
+    "freellm",
+    "local",
+    "openai_compat",
+    "vllm_semantic_router"
+  ],
   "interfaces": [
     "http",
     "mcp"
   ],
   "healthPath": "/health",
+  "mcpEndpoint": "/mcp",
   "authModes": [
     "bearer",
-    "ufq-id"
+    "ufq-id",
+    "oauth2.1"
   ],
   "mcpTools": [
     "wayve_status",

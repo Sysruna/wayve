@@ -1,7 +1,10 @@
-# Changelog — wayve
+# Changelog
+
+## [0.2.2] - 2026-12-22
+- Repositioned `wayve` as an ultra-thin ToS-safe policy, SAAR sticky-session KV cache-affinity, and cost shim in front of `Bifrost`, `vLLM Semantic Router`, `agentgateway`, `FreeLLM`, Official API/BYOK, and Local runtimes.
+- Removed and fail-closed blocked supply-chain-compromised/disallowed proxy adapters.
+- Added SAAR sticky-session cache affinity (`X-Session-Id`, `anthropic-beta`, `X-Prompt-Cache-Key`, `traceparent` passthrough) and 2-consecutive-identical-error hard abort (`409`).
+- Added stateless MCP `2026-07-28` (`server/discover` & `POST /mcp`), `GET /.well-known/oauth-protected-resource` (RFC 9728), and byte-locked `v0.2.2` shared contracts (`schemas/contracts/`).
 
 ## [0.1.0] - 2026-12-21
-
-### Added
-- Initial public open-source release under Apache-2.0.
-- ToS-safe upstream policy filter, `safedok` `{{vault:<key>}}` late binding, frontier ranker, 429 failover with failure-hiding UX, OpenAI-compatible HTTP API, MCP stdio server, and RFC 9457 errors.
+- Initial release of `wayve` with ToS-safe validation, `safedok` late binding, frontier ranking, and RFC 9457 errors.

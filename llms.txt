@@ -1,6 +1,7 @@
 # wayve
 
-> ToS-safe, zero-secret LLM router adapter for AI agent teams — official API/BYOK/local only, safedok late binding, ufq-id/vestmd guards, and pluggable upstream adapters (OmniRoute/FreeLLM/LiteLLM).
+> ToS-safe, zero-secret LLM policy, SAAR sticky cache-affinity & cost shim for AI agent teams — official API/BYOK/local only, safedok late binding, ufq-id/vestmd guards, stateless MCP 2026-07-28 discovery, and verified upstream data-planes (Bifrost / vLLM Semantic Router / agentgateway / FreeLLM / Local).
 
 - [README.md](https://github.com/Sysruna/wayve/blob/main/README.md)
 - [manifest/sysruna-service.json](https://github.com/Sysruna/wayve/blob/main/manifest/sysruna-service.json)
+- [schemas/contracts/contracts.lock.json](https://github.com/Sysruna/wayve/blob/main/schemas/contracts/contracts.lock.json)
