@@ -115,8 +115,11 @@ class WayveHandler(BaseHTTPRequestHandler):
     def _dispatch(self, method: str) -> None:
         path = self.path.split("?", 1)[0].rstrip("/") or "/"
         try:
-            if method == "GET" and path == "/health":
+            if method == "GET" and path in ("/health", "/healthz"):
                 self._send(200, {"ok": True, "service": "wayve", "version": __version__, "contractsVersion": "0.2.2"})
+                return
+            if method == "GET" and path in ("/ready", "/readyz"):
+                self._send(200, {"ok": True, "ready": True, "service": "wayve", "version": __version__})
                 return
             if method == "GET" and path == "/.well-known/sysruna-service.json":
                 self._send(200, build_manifest())

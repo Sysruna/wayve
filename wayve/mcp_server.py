@@ -17,16 +17,19 @@ TOOLS: List[Dict[str, Any]] = [
     {
         "name": "wayve_status",
         "description": "Return router health, SAAR sticky cache-affinity support, and endpoint scores.",
+        "annotations": {"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False},
         "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
     },
     {
         "name": "wayve_list_models",
         "description": "List ToS-safe routed models ranked by quality and latency.",
+        "annotations": {"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False},
         "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
     },
     {
         "name": "wayve_select_model",
         "description": "Select the best healthy upstream model for a preferred tier or sticky session.",
+        "annotations": {"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False},
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -39,6 +42,7 @@ TOOLS: List[Dict[str, Any]] = [
     {
         "name": "wayve_check_tos",
         "description": "Verify whether an upstream config complies with ToS-safe and supply-chain rules.",
+        "annotations": {"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False},
         "inputSchema": {
             "type": "object",
             "properties": {"config": {"type": "object"}},

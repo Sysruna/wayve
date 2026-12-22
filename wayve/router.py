@@ -118,6 +118,7 @@ class WayveRouter:
         payload: Dict[str, Any],
         *,
         prefer_tier: Optional[str] = None,
+        allowed_models: Optional[List[str]] = None,
         session_id: Optional[str] = None,
         cache_headers: Optional[Dict[str, str]] = None,
         debug: bool = False,
@@ -134,6 +135,9 @@ class WayveRouter:
             )
 
         candidates = self.ranker.rank(prefer_tier=prefer_tier, model_hint=str(payload.get("model") or "auto"))
+        if allowed_models:
+            allow_set = {str(m).strip() for m in allowed_models if str(m).strip()}
+            candidates = [c for c in candidates if c.model in allow_set or c.name in allow_set]
         if not candidates:
             raise WayveError(
                 "No healthy upstream model is currently available.",
