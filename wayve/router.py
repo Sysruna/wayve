@@ -9,6 +9,7 @@ from collections import OrderedDict
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from .adapters import TransportFn, UpstreamCallError, default_http_transport
+from .context_mask import apply_pinned_observation_mask, canonicalize_prefix_payload
 from .errors import WayveError
 from .policy import UpstreamSpec, redact_secrets
 from .ranker import FrontierRanker
@@ -163,6 +164,14 @@ class WayveRouter:
         if eff_session and "X-Session-Id" not in merged_headers:
             merged_headers["X-Session-Id"] = eff_session
 
+        # KV-cache friendly turn-boundary observation masking & deterministic tool/schema key sorting
+        eff_payload = canonicalize_prefix_payload(payload)
+        mask_stats: Dict[str, int] = {"cutoff": 0, "maskedCount": 0, "savedChars": 0}
+        if isinstance(eff_payload.get("messages"), list):
+            masked_msgs, mask_stats = apply_pinned_observation_mask(eff_payload["messages"])
+            if mask_stats["maskedCount"] > 0:
+                eff_payload["messages"] = masked_msgs
+
         attempts: List[Dict[str, Any]] = []
         used_secrets: List[str] = []
         last_det_sig: Optional[str] = None
@@ -175,9 +184,9 @@ class WayveRouter:
                 if api_key:
                     used_secrets.append(api_key)
                 if self._transport_accepts_headers:
-                    resp = self.transport(spec, payload, api_key, merged_headers)
+                    resp = self.transport(spec, eff_payload, api_key, merged_headers)
                 else:
-                    resp = self.transport(spec, payload, api_key)
+                    resp = self.transport(spec, eff_payload, api_key)
                 dt_ms = max(0.0, (self.clock() - t0) * 1000.0)
                 self.ranker.mark_success(spec.name, latency_ms=dt_ms)
                 self._set_sticky_upstream(eff_session, spec.name)
@@ -190,6 +199,7 @@ class WayveRouter:
                         "adapter": spec.adapter,
                         "stickyCacheAffinity": cache_affinity_hit and (spec.name == pinned_name),
                         "fallbackAttempts": attempts,
+                        "cacheOptimization": mask_stats,
                     }
                 else:
                     out.pop("wayve", None)
