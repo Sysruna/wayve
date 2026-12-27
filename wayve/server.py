@@ -10,6 +10,7 @@ from typing import Any, Callable, Dict, Optional, Tuple
 from . import __version__
 from .adapters import SUPPORTED_ADAPTERS
 from .errors import WayveError
+from .compact import compact_payload
 from .mcp_server import WayveMCPServer
 from .policy import check_tos_report
 from .router import WayveRouter
@@ -175,6 +176,14 @@ class WayveHandler(BaseHTTPRequestHandler):
                     debug=debug,
                 )
                 self._send(200, resp)
+                return
+            if method == "POST" and path == "/v1/optimize/compact":
+                body = self._read_json()
+                self._send(200, compact_payload(
+                    messages=body.get("messages") if isinstance(body.get("messages"), list) else [],
+                    tools=body.get("tools") if isinstance(body.get("tools"), list) else [],
+                    max_desc=int(body.get("maxDesc") or 160),
+                ))
                 return
             raise WayveError("Not found", 404, "not_found", "Not Found", retryable=False)
         except WayveError as exc:
