@@ -5,3 +5,13 @@
 - [README.md](https://github.com/Sysruna/wayve/blob/main/README.md)
 - [manifest/sysruna-service.json](https://github.com/Sysruna/wayve/blob/main/manifest/sysruna-service.json)
 - [schemas/contracts/contracts.lock.json](https://github.com/Sysruna/wayve/blob/main/schemas/contracts/contracts.lock.json)
+
+## Agent Quickstart & Machine Discovery
+- **Manifest**: [`manifest/sysruna-service.json`](./manifest/sysruna-service.json) (HTTP: `GET /.well-known/sysruna-service.json`)
+- **Agent Guide**: [`AGENTS.md`](./AGENTS.md)
+- **Contracts**: Byte-pinned Draft 2020-12 `v0.2.2` (`python3 tools/verify_contracts.py`)
+- **Protocol**: Stateless MCP `2026-07-28` (`POST /mcp`) · MCP tools: `wayve_status`, `wayve_list_models`, `wayve_select_model`, `wayve_check_tos`
+- **Auth & ToS**: `authModes`: `bearer, ufq-id, oauth2.1` (Tier 0 `browser-cookie`/`session-scrape`/`oauth-proxy` blocked with RFC 9457 `403`)
+- **Ecosystem Onboarding**:
+  - Multi-module planner: [`Sysruna/ereon`](https://github.com/Sysruna/ereon) (`GET /v1/onboarding/capabilities`, `POST /v1/onboarding/recommend`)
+  - Agent docking planner: [`Sysruna/syncdok`](https://github.com/Sysruna/syncdok) (`GET /api/onboarding/capabilities`, `POST /api/onboarding/recommend`)
