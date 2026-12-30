@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.sysruna/wayve",
+  "title": "Sysruna wayve",
+  "description": "ToS-safe, zero-secret LLM policy, SAAR sticky cache-affinity & cost shim in front of Bifrost...",
+  "version": "0.2.2",
+  "websiteUrl": "https://www.sysruna.com/oss/wayve",
+  "repository": {
+    "url": "https://github.com/Sysruna/wayve",
+    "source": "github",
+    "id": "1505381283"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "http://127.0.0.1:8791/mcp"
+    }
+  ]
+}
